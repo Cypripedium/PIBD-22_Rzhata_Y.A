@@ -1,9 +1,4 @@
-﻿using ProjectAutoschool.Repositories;
-using System;
-using System.Linq;
-using System.Windows.Forms;
-
-namespace ProjectAutoschool.Entities.Forms
+﻿namespace ProjectAutoschool.Entities.Forms
 {
     public partial class FormPayment : Form
     {
@@ -41,7 +36,6 @@ namespace ProjectAutoschool.Entities.Forms
                 return;
             }
 
-            // ✅ Показываем остаток долга, а не полную стоимость
             labelTotalCostValue.Text = selectedItem.Debt.ToString("N2") + " руб.";
 
             // ✅ Ограничиваем сумму остатком долга
@@ -75,12 +69,10 @@ namespace ProjectAutoschool.Entities.Forms
                 var studentId = selectedItem.Id;
                 var paymentDate = dateTimePickerPaymentDate.Value;
 
-                // Создаём оплату
                 _paymentRepository.CreatePayment(
                     Payment.CreateOperation(0, studentId, paymentDate, amount));
 
-                // ✅ Уменьшаем долг курсанта
-                var newDebt = selectedItem.Debt - amount;
+                var newDebt = selectedItem.Debt - amount;//понижение долга
                 _studentRepository.UpdateStudentDebt(studentId, newDebt);
 
                 Close();

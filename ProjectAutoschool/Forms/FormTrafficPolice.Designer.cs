@@ -30,10 +30,10 @@
         {
             dataGridViewData = new DataGridView();
             panelButtons = new Panel();
-            buttonAdd = new Button();
             buttonDel = new Button();
-            panelButtons.SuspendLayout();
+            buttonAdd = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridViewData).BeginInit();
+            panelButtons.SuspendLayout();
             SuspendLayout();
             // 
             // dataGridViewData
@@ -50,8 +50,9 @@
             dataGridViewData.Name = "dataGridViewData";
             dataGridViewData.ReadOnly = true;
             dataGridViewData.RowHeadersVisible = false;
+            dataGridViewData.RowHeadersWidth = 51;
             dataGridViewData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewData.Size = new Size(700, 450);
+            dataGridViewData.Size = new Size(711, 450);
             dataGridViewData.TabIndex = 0;
             // 
             // panelButtons
@@ -59,44 +60,44 @@
             panelButtons.Controls.Add(buttonDel);
             panelButtons.Controls.Add(buttonAdd);
             panelButtons.Dock = DockStyle.Right;
-            panelButtons.Location = new Point(700, 0);
+            panelButtons.Location = new Point(711, 0);
             panelButtons.Name = "panelButtons";
-            panelButtons.Size = new Size(100, 450);
+            panelButtons.Size = new Size(123, 450);
             panelButtons.TabIndex = 1;
-            // 
-            // buttonAdd
-            // 
-            buttonAdd.Location = new Point(12, 20);
-            buttonAdd.Name = "buttonAdd";
-            buttonAdd.Size = new Size(76, 76);
-            buttonAdd.TabIndex = 0;
-            buttonAdd.Text = "Добавить";
-            buttonAdd.UseVisualStyleBackColor = true;
-            buttonAdd.Click += ButtonAdd_Click;
             // 
             // buttonDel
             // 
             buttonDel.Location = new Point(12, 110);
             buttonDel.Name = "buttonDel";
-            buttonDel.Size = new Size(76, 76);
+            buttonDel.Size = new Size(99, 76);
             buttonDel.TabIndex = 1;
             buttonDel.Text = "Удалить";
             buttonDel.UseVisualStyleBackColor = true;
             buttonDel.Click += ButtonDel_Click;
             // 
+            // buttonAdd
+            // 
+            buttonAdd.Location = new Point(12, 20);
+            buttonAdd.Name = "buttonAdd";
+            buttonAdd.Size = new Size(99, 76);
+            buttonAdd.TabIndex = 0;
+            buttonAdd.Text = "Добавить";
+            buttonAdd.UseVisualStyleBackColor = true;
+            buttonAdd.Click += ButtonAdd_Click;
+            // 
             // FormTrafficPolice
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(834, 450);
             Controls.Add(dataGridViewData);
             Controls.Add(panelButtons);
             Name = "FormTrafficPolice";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Ведомости ГИБДД";
             Load += FormTrafficPolice_Load;
-            panelButtons.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewData).EndInit();
+            panelButtons.ResumeLayout(false);
             ResumeLayout(false);
         }
 

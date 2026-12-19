@@ -1,8 +1,5 @@
 ﻿using ProjectAutoschool.Entities.Enums;
-using ProjectAutoschool.Operations;
 using ProjectAutoschool.Repositories;
-using System;
-using System.Windows.Forms;
 
 namespace ProjectAutoschool.Entities.Forms
 {
@@ -35,7 +32,7 @@ namespace ProjectAutoschool.Entities.Forms
             try
             {
                 if (comboBoxStudent.SelectedIndex < 0 ||
-                    comboBoxExamType.SelectedIndex < 1) 
+                    comboBoxExamType.SelectedIndex < 1)
                 {
                     throw new Exception("Имеются незаполненные поля");
                 }

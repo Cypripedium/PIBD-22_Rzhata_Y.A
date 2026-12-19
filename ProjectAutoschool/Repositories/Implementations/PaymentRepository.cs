@@ -1,10 +1,8 @@
 ﻿using Dapper;
-using ProjectAutoschool.Entities;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Npgsql;
-using System;
-using System.Collections.Generic;
+using ProjectAutoschool.Entities;
 
 namespace ProjectAutoschool.Repositories.Implementations
 {

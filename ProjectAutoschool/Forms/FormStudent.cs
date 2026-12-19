@@ -1,8 +1,5 @@
 ﻿using ProjectAutoschool.Repositories;
-using System;
 using System.ComponentModel;
-using System.Windows.Forms;
-using System.Linq;
 
 namespace ProjectAutoschool.Entities.Forms
 {
@@ -51,7 +48,6 @@ namespace ProjectAutoschool.Entities.Forms
             _studyGroupRepository = studyGroupRepository ??
                 throw new ArgumentNullException(nameof(studyGroupRepository));
 
-            // Заполняем ComboBox группами
             comboBoxGroup.DisplayMember = "Name";
             comboBoxGroup.ValueMember = "Id";
             comboBoxGroup.DataSource = _studyGroupRepository.ReadStudyGroups().ToList();
@@ -86,11 +82,12 @@ namespace ProjectAutoschool.Entities.Forms
         private void ButtonCancel_Click(object sender, EventArgs e) => Close();
 
         private Student CreateStudent(int id, int? groupId) =>
-            Student.CreateEntity(id,
-                textBoxFirstName.Text,
-                textBoxLastName.Text,
-                textBoxPhone.Text,
-                numericUpDownTotalCost.Value,
-                groupId);
+    Student.CreateEntity(id,
+        textBoxFirstName.Text,
+        textBoxLastName.Text,
+        textBoxPhone.Text,
+        numericUpDownTotalCost.Value,
+        groupId,
+        numericUpDownTotalCost.Value);
     }
 }

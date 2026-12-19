@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ProjectAutoschool.Entities.Enums
+﻿namespace ProjectAutoschool.Entities.Enums
 {
     [Flags]
     public enum ExamType

@@ -19,7 +19,6 @@ namespace ProjectAutoschool.Entities
         [Browsable(false)]
         public int InstructorId { get; private set; }
 
-        // ✅ Добавьте это свойство (Dapper запишет сюда результат JOIN)
         [DisplayName("Инструктор")]
         public string InstructorFullName { get; set; } = string.Empty;
 

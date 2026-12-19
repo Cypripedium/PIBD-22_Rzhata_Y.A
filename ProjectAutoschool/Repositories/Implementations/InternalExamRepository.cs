@@ -1,10 +1,8 @@
 ﻿using Dapper;
-using ProjectAutoschool.Entities;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Npgsql;
-using System;
-using System.Collections.Generic;
+using ProjectAutoschool.Entities;
 
 namespace ProjectAutoschool.Repositories.Implementations
 {
@@ -92,7 +90,6 @@ namespace ProjectAutoschool.Repositories.Implementations
             {
                 using var connection = new NpgsqlConnection(_connectionString.ConnectionString);
 
-                // Получаем последнюю оценку по теории
                 var queryTheory = @"
             SELECT Grade 
             FROM InternalExams 
@@ -101,7 +98,6 @@ namespace ProjectAutoschool.Repositories.Implementations
             LIMIT 1";
                 var theoryGrade = connection.QueryFirstOrDefault<int?>(queryTheory, new { studentId });
 
-                // Получаем последнюю оценку по вождению
                 var queryDriving = @"
             SELECT Grade 
             FROM InternalExams 

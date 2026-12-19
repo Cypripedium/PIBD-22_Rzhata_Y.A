@@ -1,8 +1,4 @@
-﻿using ProjectAutoschool.Entities.Forms;
-using ProjectAutoschool.Repositories;
-using System;
-using System.Windows.Forms;
-using Unity;
+﻿using Unity;
 
 namespace ProjectAutoschool.Entities.Forms
 {
@@ -95,12 +91,10 @@ namespace ProjectAutoschool.Entities.Forms
             {
                 LoadList();
 
-                // Скрываем технические колонки
                 dataGridViewData.Columns["Id"].Visible = false;
                 dataGridViewData.Columns["GroupId"].Visible = false;
                 dataGridViewData.Columns["FullName"].Visible = false; // дублирует ФИО
 
-                // Настраиваем заголовки на русском
                 if (dataGridViewData.Columns["FirstName"] != null)
                     dataGridViewData.Columns["FirstName"].HeaderText = "Имя";
                 if (dataGridViewData.Columns["LastName"] != null)

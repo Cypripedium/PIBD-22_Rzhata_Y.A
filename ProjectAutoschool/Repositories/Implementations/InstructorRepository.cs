@@ -1,10 +1,8 @@
 ﻿using Dapper;
-using ProjectAutoschool.Entities;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Npgsql;
-using System;
-using System.Collections.Generic;
+using ProjectAutoschool.Entities;
 
 namespace ProjectAutoschool.Repositories.Implementations
 {
@@ -112,7 +110,6 @@ namespace ProjectAutoschool.Repositories.Implementations
             {
                 using var connection = new NpgsqlConnection(_connectionString.ConnectionString);
 
-                // ✅ Добавляем CONCAT для заполнения FullName
                 var querySelect = @"
             SELECT Id, FirstName, LastName, Category, CarModel,
                    CONCAT(LastName, ' ', FirstName) AS FullName

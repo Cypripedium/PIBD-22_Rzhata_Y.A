@@ -1,11 +1,8 @@
 ﻿using Dapper;
-using ProjectAutoschool.Entities;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Npgsql;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+using ProjectAutoschool.Entities;
 
 namespace ProjectAutoschool.Repositories.Implementations
 {
@@ -28,17 +25,15 @@ namespace ProjectAutoschool.Repositories.Implementations
             _logger.LogInformation("Добавление ведомости ГИБДД");
             _logger.LogDebug("Объект: {json}", JsonConvert.SerializeObject(statement));
 
-            try
+            try//вот она, транзакция
             {
                 using var connection = new NpgsqlConnection(_connectionString.ConnectionString);
                 connection.Open();
 
-                // Начинаем транзакцию
                 using var transaction = connection.BeginTransaction();
 
                 try
                 {
-                    // 1. Вставляем ведомость и получаем её Id
                     var queryInsertStatement = @"
                         INSERT INTO GIBDDStatements (InstructorId, ExamDate)
                         VALUES (@InstructorId, @ExamDate)
@@ -50,7 +45,6 @@ namespace ProjectAutoschool.Repositories.Implementations
 
                     _logger.LogDebug("Создана ведомость с Id = {id}", statementId);
 
-                    // 2. Вставляем студентов ведомости
                     var queryInsertStudent = @"
                         INSERT INTO GIBDDStatementStudents (StatementId, StudentId, TheoryGrade, DrivingGrade)
                         VALUES (@StatementId, @StudentId, @TheoryGrade, @DrivingGrade)";
@@ -68,13 +62,11 @@ namespace ProjectAutoschool.Repositories.Implementations
                             transaction);
                     }
 
-                    // Коммитим транзакцию
                     transaction.Commit();
                     _logger.LogInformation("Ведомость ГИБДД успешно сохранена");
                 }
                 catch
                 {
-                    // Откатываем транзакцию при ошибке
                     transaction.Rollback();
                     _logger.LogError("Ошибка при сохранении ведомости, транзакция откатана");
                     throw;
@@ -95,7 +87,6 @@ namespace ProjectAutoschool.Repositories.Implementations
             try
             {
                 using var connection = new NpgsqlConnection(_connectionString.ConnectionString);
-                // ON DELETE CASCADE автоматически удалит связанные записи в GIBDDStatementStudents
                 var queryDelete = "DELETE FROM GIBDDStatements WHERE Id = @id";
                 connection.Execute(queryDelete, new { id });
             }
@@ -113,14 +104,29 @@ namespace ProjectAutoschool.Repositories.Implementations
             try
             {
                 using var connection = new NpgsqlConnection(_connectionString.ConnectionString);
-                var querySelect = @"
-                    SELECT g.Id, g.InstructorId, g.ExamDate,
-                           CONCAT(i.LastName, ' ', i.FirstName) AS InstructorFullName
-                    FROM GIBDDStatements g
-                    JOIN Instructors i ON g.InstructorId = i.Id
-                    ORDER BY g.ExamDate DESC";
-                var statements = connection.Query<GIBDDStatement>(querySelect);
-                _logger.LogDebug("Полученные объекты: {json}", JsonConvert.SerializeObject(statements));
+
+                var queryStatements = @"
+            SELECT g.Id, g.InstructorId, g.ExamDate,
+                   CONCAT(i.LastName, ' ', i.FirstName) AS InstructorFullName
+            FROM GIBDDStatements g
+            JOIN Instructors i ON g.InstructorId = i.Id
+            ORDER BY g.ExamDate DESC";
+                var statements = connection.Query<GIBDDStatement>(queryStatements).ToList();
+
+                foreach (var statement in statements)
+                {
+                    var queryStudents = @"
+                SELECT gss.Id, gss.StudentId, gss.TheoryGrade, gss.DrivingGrade,
+                       CONCAT(s.LastName, ' ', s.FirstName) AS StudentFullName
+                FROM GIBDDStatementStudents gss
+                JOIN Students s ON gss.StudentId = s.Id
+                WHERE gss.StatementId = @StatementId";
+                    var students = connection.Query<GIBDDStatementStudent>(
+                        queryStudents, new { StatementId = statement.Id }).ToList();
+
+                    statement.Students = students;
+                }
+
                 return statements;
             }
             catch (Exception ex)

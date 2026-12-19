@@ -1,10 +1,7 @@
 ﻿using Dapper;
-using ProjectAutoschool.Entities;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Npgsql;
-using System;
-using System.Collections.Generic;
 
 namespace ProjectAutoschool.Repositories.Implementations
 {
@@ -30,9 +27,11 @@ namespace ProjectAutoschool.Repositories.Implementations
             try
             {
                 using var connection = new NpgsqlConnection(_connectionString.ConnectionString);
+
                 var queryInsert = @"
-                    INSERT INTO Students (FirstName, LastName, Phone, TotalCost, GroupId)
-                    VALUES (@FirstName, @LastName, @Phone, @TotalCost, @GroupId)";
+            INSERT INTO Students (FirstName, LastName, Phone, TotalCost, Debt, GroupId)
+            VALUES (@FirstName, @LastName, @Phone, @TotalCost, @Debt, @GroupId)";
+
                 connection.Execute(queryInsert, student);
             }
             catch (Exception ex)
@@ -130,8 +129,14 @@ namespace ProjectAutoschool.Repositories.Implementations
             try
             {
                 using var connection = new NpgsqlConnection(_connectionString.ConnectionString);
-                var querySelect = "SELECT * FROM Students";
-                var students = connection.Query<Student>(querySelect);
+
+                var querySelect = @"
+            SELECT Id, FirstName, LastName, Phone, TotalCost, Debt, GroupId,
+                   CONCAT(LastName, ' ', FirstName) AS FullName
+            FROM Students
+            ORDER BY LastName, FirstName";
+
+                var students = connection.Query<Student>(querySelect).ToList();
                 _logger.LogDebug("Полученные объекты: {json}", JsonConvert.SerializeObject(students));
                 return students;
             }

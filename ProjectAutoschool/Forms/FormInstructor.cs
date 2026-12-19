@@ -1,8 +1,6 @@
 ﻿using ProjectAutoschool.Entities.Enums;
 using ProjectAutoschool.Repositories;
-using System;
 using System.ComponentModel;
-using System.Windows.Forms;
 
 namespace ProjectAutoschool.Entities.Forms
 {

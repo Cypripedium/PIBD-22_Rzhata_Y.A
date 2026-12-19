@@ -1,13 +1,10 @@
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+using PdfSharp;
 using ProjectAutoschool.Entities.Forms;
 using ProjectAutoschool.Repositories;
 using ProjectAutoschool.Repositories.Implementations;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using ProjectAutoschool;
-
 using Serilog;
-using System;
-using System.Windows.Forms;
 using Unity;
 using Unity.Lifetime;
 using Unity.Microsoft.Logging;
@@ -19,33 +16,31 @@ namespace ProjectAutoschool
         [STAThread]
         static void Main()
         {
+            PdfSharpLicense.SetAgplLicense();
             ApplicationConfiguration.Initialize();
             Application.Run(CreateContainer().Resolve<MainForm>());
+
         }
 
         private static IUnityContainer CreateContainer()
         {
             var container = new UnityContainer();
 
-            // Настройка конфигурации
             var configuration = new ConfigurationBuilder()
                 .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
                 .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
                 .Build();
 
-            // Настройка логгера Serilog
             var loggerFactory = new LoggerFactory();
             loggerFactory.AddSerilog(new LoggerConfiguration()
                 .ReadFrom.Configuration(configuration)
                 .CreateLogger());
 
-            // Регистрация в контейнере
             container.AddExtension(new LoggingExtension(loggerFactory));
             container.RegisterInstance<IConfiguration>(configuration);
             container.RegisterType<IConnectionString, AppConnectionString>(
                 new SingletonLifetimeManager());
 
-            // Репозитории (заглушки заменяем на реальные)
             container.RegisterType<IStudentRepository, StudentRepository>(
                 new TransientLifetimeManager());
             container.RegisterType<IStudyGroupRepository, StudyGroupRepository>(
@@ -59,7 +54,7 @@ namespace ProjectAutoschool
             container.RegisterType<IGIBDDStatementRepository, GIBDDStatementRepository>(
                 new TransientLifetimeManager());
 
-            // Формы
+
             container.RegisterType<MainForm>(new TransientLifetimeManager());
             container.RegisterType<FormStudents>(new TransientLifetimeManager());
             container.RegisterType<FormStudent>(new TransientLifetimeManager());
@@ -74,6 +69,9 @@ namespace ProjectAutoschool
             container.RegisterType<FormTrafficPolice>(new TransientLifetimeManager());
             container.RegisterType<FormTrafficPoliceStatement>(new TransientLifetimeManager());
 
+            container.RegisterType<FormDirectoryReport>(new TransientLifetimeManager());
+            container.RegisterType<FormOperationReport>(new TransientLifetimeManager());
+            container.RegisterType<FormChartReport>(new TransientLifetimeManager());
             return container;
         }
     }

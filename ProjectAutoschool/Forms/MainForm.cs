@@ -1,6 +1,4 @@
 using ProjectAutoschool.Entities.Forms;
-using System;
-using System.Windows.Forms;
 using Unity;
 
 namespace ProjectAutoschool
@@ -15,7 +13,6 @@ namespace ProjectAutoschool
             _container = container ?? throw new ArgumentNullException(nameof(container));
         }
 
-        // Справочники -> Курсанты
         private void курсантыToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -29,7 +26,6 @@ namespace ProjectAutoschool
             }
         }
 
-        // Справочники -> Группы
         private void группыToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -43,7 +39,6 @@ namespace ProjectAutoschool
             }
         }
 
-        // Справочники -> Инструкторы
         private void инструкторыToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -57,7 +52,6 @@ namespace ProjectAutoschool
             }
         }
 
-        // Операции -> Оплаты
         private void оплатыToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -71,7 +65,6 @@ namespace ProjectAutoschool
             }
         }
 
-        // Операции -> Внутренние экзамены
         private void внутренниеЭкзаменыToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -85,12 +78,50 @@ namespace ProjectAutoschool
             }
         }
 
-        // Операции -> Ведомости ГИБДД
         private void ведомостиГИБДДToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
             {
                 _container.Resolve<FormTrafficPolice>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void отчетПоСправочникамToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                _container.Resolve<FormDirectoryReport>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void отчетПоОперациямToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                _container.Resolve<FormOperationReport>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void отчетСДиаграммойToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                _container.Resolve<FormChartReport>().ShowDialog();
             }
             catch (Exception ex)
             {

@@ -1,10 +1,8 @@
 ﻿using Dapper;
-using ProjectAutoschool.Entities;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Npgsql;
-using System;
-using System.Collections.Generic;
+using ProjectAutoschool.Entities;
 
 namespace ProjectAutoschool.Repositories.Implementations
 {
@@ -112,7 +110,6 @@ namespace ProjectAutoschool.Repositories.Implementations
             {
                 using var connection = new NpgsqlConnection(_connectionString.ConnectionString);
 
-                // ✅ Добавляем JOIN и выбор ФИО инструктора
                 var querySelect = @"
             SELECT sg.Id, sg.Name, sg.Category, sg.StartDate, sg.InstructorId,
                    CONCAT(i.LastName, ' ', i.FirstName) AS InstructorFullName

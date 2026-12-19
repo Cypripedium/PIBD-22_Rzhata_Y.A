@@ -1,7 +1,4 @@
-﻿using ProjectAutoschool.Entities.Forms;
-using ProjectAutoschool.Repositories;
-using System;
-using System.Windows.Forms;
+﻿using ProjectAutoschool.Repositories;
 using Unity;
 
 namespace ProjectAutoschool.Entities.Forms
@@ -26,14 +23,12 @@ namespace ProjectAutoschool.Entities.Forms
             {
                 LoadList();
 
-                // ✅ Скрываем технические колонки с проверкой на null
                 if (dataGridViewData.Columns["Id"] != null)
                     dataGridViewData.Columns["Id"].Visible = false;
 
                 if (dataGridViewData.Columns["InstructorId"] != null)
                     dataGridViewData.Columns["InstructorId"].Visible = false;
 
-                // Настраиваем заголовки
                 if (dataGridViewData.Columns["Name"] != null)
                     dataGridViewData.Columns["Name"].HeaderText = "Название группы";
                 if (dataGridViewData.Columns["Category"] != null)

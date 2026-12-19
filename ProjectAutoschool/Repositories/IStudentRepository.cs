@@ -1,6 +1,4 @@
-﻿using ProjectAutoschool.Entities;
-
-public interface IStudentRepository
+﻿public interface IStudentRepository
 {
     IEnumerable<Student> ReadStudents();
     Student ReadStudentById(int id);

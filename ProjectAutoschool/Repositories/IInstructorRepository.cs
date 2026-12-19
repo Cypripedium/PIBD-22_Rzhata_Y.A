@@ -1,5 +1,4 @@
 ﻿using ProjectAutoschool.Entities;
-using System.Collections.Generic;
 
 namespace ProjectAutoschool.Repositories
 {
