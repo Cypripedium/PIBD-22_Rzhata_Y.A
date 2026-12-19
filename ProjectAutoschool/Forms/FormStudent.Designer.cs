@@ -1,7 +1,4 @@
-﻿using System.Xml.Linq;
-using static System.Net.Mime.MediaTypeNames;
-
-namespace ProjectAutoschool.Entities.Forms
+﻿namespace ProjectAutoschool.Entities.Forms
 {
     partial class FormStudent
     {

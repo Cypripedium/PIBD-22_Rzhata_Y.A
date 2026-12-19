@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Text;
-using System.Text.Json.Serialization;
+﻿using System.ComponentModel;
 
 namespace ProjectAutoschool.Entities
 {
     public class Student
     {
-        [Browsable(false)]
         public int Id { get; init; }
 
         [DisplayName("Имя")]
@@ -24,7 +19,7 @@ namespace ProjectAutoschool.Entities
         public decimal TotalCost { get; private set; }
 
         [DisplayName("Остаток долга")]
-        public decimal Debt { get; private set; }
+        public decimal Debt { get; private set; }  // ← новое поле
 
         [Browsable(false)]
         public int? GroupId { get; private set; }
@@ -43,7 +38,7 @@ namespace ProjectAutoschool.Entities
                 LastName = lastName ?? string.Empty,
                 Phone = phone ?? string.Empty,
                 TotalCost = totalCost,
-                Debt = debt ?? totalCost,
+                Debt = debt ?? totalCost,  // ← по умолчанию Debt = TotalCost
                 GroupId = groupId
             };
         }

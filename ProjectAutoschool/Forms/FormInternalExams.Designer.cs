@@ -52,7 +52,7 @@
             dataGridViewData.RowHeadersVisible = false;
             dataGridViewData.RowHeadersWidth = 51;
             dataGridViewData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewData.Size = new Size(865, 450);
+            dataGridViewData.Size = new Size(699, 450);
             dataGridViewData.TabIndex = 0;
             // 
             // panelButtons
@@ -60,7 +60,7 @@
             panelButtons.Controls.Add(buttonDel);
             panelButtons.Controls.Add(buttonAdd);
             panelButtons.Dock = DockStyle.Right;
-            panelButtons.Location = new Point(865, 0);
+            panelButtons.Location = new Point(699, 0);
             panelButtons.Name = "panelButtons";
             panelButtons.Size = new Size(130, 450);
             panelButtons.TabIndex = 1;
@@ -89,7 +89,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(995, 450);
+            ClientSize = new Size(829, 450);
             Controls.Add(dataGridViewData);
             Controls.Add(panelButtons);
             Name = "FormInternalExams";

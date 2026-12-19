@@ -53,7 +53,7 @@
             dataGridViewData.RowHeadersVisible = false;
             dataGridViewData.RowHeadersWidth = 51;
             dataGridViewData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewData.Size = new Size(726, 450);
+            dataGridViewData.Size = new Size(672, 450);
             dataGridViewData.TabIndex = 0;
             // 
             // panelButtons
@@ -62,16 +62,16 @@
             panelButtons.Controls.Add(buttonUpd);
             panelButtons.Controls.Add(buttonAdd);
             panelButtons.Dock = DockStyle.Right;
-            panelButtons.Location = new Point(726, 0);
+            panelButtons.Location = new Point(672, 0);
             panelButtons.Name = "panelButtons";
-            panelButtons.Size = new Size(132, 450);
+            panelButtons.Size = new Size(128, 450);
             panelButtons.TabIndex = 1;
             // 
             // buttonDel
             // 
             buttonDel.Location = new Point(12, 200);
             buttonDel.Name = "buttonDel";
-            buttonDel.Size = new Size(108, 76);
+            buttonDel.Size = new Size(104, 76);
             buttonDel.TabIndex = 2;
             buttonDel.Text = "Удалить";
             buttonDel.UseVisualStyleBackColor = true;
@@ -81,7 +81,7 @@
             // 
             buttonUpd.Location = new Point(12, 110);
             buttonUpd.Name = "buttonUpd";
-            buttonUpd.Size = new Size(108, 76);
+            buttonUpd.Size = new Size(104, 76);
             buttonUpd.TabIndex = 1;
             buttonUpd.Text = "Изменить";
             buttonUpd.UseVisualStyleBackColor = true;
@@ -91,7 +91,7 @@
             // 
             buttonAdd.Location = new Point(12, 20);
             buttonAdd.Name = "buttonAdd";
-            buttonAdd.Size = new Size(108, 76);
+            buttonAdd.Size = new Size(104, 76);
             buttonAdd.TabIndex = 0;
             buttonAdd.Text = "Добавить";
             buttonAdd.UseVisualStyleBackColor = true;
@@ -101,7 +101,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(858, 450);
+            ClientSize = new Size(800, 450);
             Controls.Add(dataGridViewData);
             Controls.Add(panelButtons);
             Name = "FormStudents";

@@ -4,10 +4,10 @@ namespace ProjectAutoschool.Entities
 {
     public class Payment
     {
-        [DisplayName("Номер записи")]
+        
         public int Id { get; init; }
 
-        [DisplayName("Номер курсанта")]
+        
         public int StudentId { get; private set; }
 
         [DisplayName("Дата оплаты")]
@@ -17,7 +17,7 @@ namespace ProjectAutoschool.Entities
         public decimal Amount { get; private set; }
 
         [DisplayName("Курсант")]
-        public string StudentFullName { get; set; } = string.Empty;
+        public string StudentFullName { get; set; } = string.Empty;  // ← для JOIN
 
         public static Payment CreateOperation(int id, int studentId,
                                                DateTime paymentDate, decimal amount)

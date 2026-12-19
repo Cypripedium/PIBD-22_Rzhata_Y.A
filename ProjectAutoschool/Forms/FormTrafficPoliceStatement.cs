@@ -13,7 +13,7 @@ namespace ProjectAutoschool.Entities.Forms
         private readonly IInstructorRepository _instructorRepository;
         private readonly IStudentRepository _studentRepository;
         private readonly IInternalExamRepository _internalExamRepository;
-        private bool _isUpdating = false;
+        private bool _isUpdating = false; // Флаг для предотвращения рекурсии
 
         public FormTrafficPoliceStatement(IGIBDDStatementRepository gibddStatementRepository,
                                           IInstructorRepository instructorRepository,
@@ -48,6 +48,9 @@ namespace ProjectAutoschool.Entities.Forms
             dataGridViewStudents.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridViewStudents.MultiSelect = false;
 
+
+
+            // Колонка для выбора курсанта
             var studentColumn = new DataGridViewComboBoxColumn
             {
                 Name = "ColumnStudent",
@@ -57,43 +60,48 @@ namespace ProjectAutoschool.Entities.Forms
                 DataSource = _studentRepository.ReadStudents().ToList(),
                 Width = 200
             };
-            
+            dataGridViewStudents.Columns.Add(studentColumn);
 
+            // Колонка для оценки по теории (только для чтения, заполняется автоматически)
             var theoryGradeColumn = new DataGridViewTextBoxColumn
             {
                 Name = "ColumnTheoryGrade",
                 HeaderText = "Оценка (теория)",
                 Width = 120,
-                ReadOnly = true
+                ReadOnly = true  // ← делаем только для чтения
             };
             dataGridViewStudents.Columns.Add(theoryGradeColumn);
 
+            // Колонка для оценки по вождению (только для чтения, заполняется автоматически)
             var drivingGradeColumn = new DataGridViewTextBoxColumn
             {
                 Name = "ColumnDrivingGrade",
                 HeaderText = "Оценка (вождение)",
                 Width = 120,
-                ReadOnly = true
+                ReadOnly = true  // ← делаем только для чтения
             };
             dataGridViewStudents.Columns.Add(drivingGradeColumn);
 
+            // ✅ Подписываемся на событие изменения ячейки
             dataGridViewStudents.CellValueChanged += DataGridViewStudents_CellValueChanged;
 
+            // Нужно для срабатывания события при изменении ComboBox
             dataGridViewStudents.CurrentCellDirtyStateChanged +=
                 DataGridViewStudents_CurrentCellDirtyStateChanged;
         }
 
+        // Обработчик изменения ячейки
         private void DataGridViewStudents_CellValueChanged(object? sender, DataGridViewCellEventArgs e)
         {
-
-            if (e.ColumnIndex != dataGridViewStudents.Columns["ColumnStudent"].Index ||
-                e.RowIndex < 0)
+            // Проверяем, что изменилась именно колонка с курсантом
+            if (e.ColumnIndex == dataGridViewStudents.Columns["ColumnStudent"].Index &&
+                e.RowIndex >= 0)
             {
-                return;
+                UpdateExamGrades(e.RowIndex);
             }
-            UpdateExamGrades(e.RowIndex);
         }
 
+        // Обработчик для немедленного срабатывания события при изменении ComboBox
         private void DataGridViewStudents_CurrentCellDirtyStateChanged(object? sender, EventArgs e)
         {
             if (dataGridViewStudents.IsCurrentCellDirty)
@@ -102,6 +110,7 @@ namespace ProjectAutoschool.Entities.Forms
             }
         }
 
+        // Метод для обновления оценок
         private void UpdateExamGrades(int rowIndex)
         {
             if (_isUpdating) return;
@@ -112,7 +121,7 @@ namespace ProjectAutoschool.Entities.Forms
                 if (row == null) return;
 
                 var studentCell = row.Cells["ColumnStudent"];
-                if (studentCell == null) return; 
+                if (studentCell == null) return;  // ✅ Добавлена проверка
 
                 var studentIdCell = studentCell.Value;
 
@@ -174,6 +183,7 @@ namespace ProjectAutoschool.Entities.Forms
                     throw new Exception("Не заполнены данные курсантов");
                 }
 
+                // ✅ Проверка: все ли курсанты сдали внутренние экзамены
                 foreach (var student in students)
                 {
                     if (student.TheoryGrade == 0 || student.DrivingGrade == 0)

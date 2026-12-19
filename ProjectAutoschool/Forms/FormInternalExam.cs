@@ -20,7 +20,9 @@ namespace ProjectAutoschool.Entities.Forms
             _studentRepository = studentRepository ??
                 throw new ArgumentNullException(nameof(studentRepository));
 
-            
+            comboBoxStudent.DataSource = _studentRepository.ReadStudents();
+            comboBoxStudent.DisplayMember = "LastName";
+            comboBoxStudent.ValueMember = "Id";
 
             comboBoxExamType.DataSource = Enum.GetValues(typeof(ExamType));
             comboBoxExamType.SelectedItem = ExamType.Theory;

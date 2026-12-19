@@ -1,20 +1,29 @@
 ﻿using ProjectAutoschool.Entities.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using System.ComponentModel;
 
 namespace ProjectAutoschool.Entities
 {
     public class Instructor
     {
         public int Id { get; init; }
+
+        [DisplayName("Имя")]
         public string FirstName { get; private set; } = string.Empty;
+
+        [DisplayName("Фамилия")]
         public string LastName { get; private set; } = string.Empty;
+
+        [DisplayName("Категория")]
         public CategoryType Category { get; private set; }
+
+        [DisplayName("Марка авто")]
         public string CarModel { get; private set; } = string.Empty;
 
+        [DisplayName("Инструктор")]
+        public string FullName { get; set; } = string.Empty;
+
         public static Instructor CreateEntity(int id, string firstName, string lastName,
-                                              CategoryType category, string carModel, int InstructorId)
+                                              CategoryType category, string carModel)
         {
             return new Instructor
             {
@@ -24,11 +33,6 @@ namespace ProjectAutoschool.Entities
                 Category = category,
                 CarModel = carModel ?? string.Empty
             };
-        }
-
-        internal static Instructor CreateEntity(int v, string empty1, string empty2, CategoryType none, string empty3)
-        {
-            throw new NotImplementedException();
         }
     }
 }

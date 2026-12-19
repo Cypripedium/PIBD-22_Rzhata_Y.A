@@ -5,7 +5,6 @@ using System.Text;
 
 namespace ProjectAutoschool.Repositories
 {
-    // Repositories/IStudyGroupRepository.cs
     public interface IStudyGroupRepository
     {
         IEnumerable<StudyGroup> ReadStudyGroups();

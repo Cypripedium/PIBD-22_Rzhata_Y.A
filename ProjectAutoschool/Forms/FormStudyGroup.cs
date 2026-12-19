@@ -1,8 +1,8 @@
-﻿using ProjectAutoschool.Entities.Enums;
-using ProjectAutoschool.Repositories;
+﻿using ProjectAutoschool.Repositories;
 using System;
 using System.ComponentModel;
 using System.Windows.Forms;
+using ProjectAutoschool.Entities.Enums;
 
 namespace ProjectAutoschool.Entities.Forms
 {
@@ -12,6 +12,7 @@ namespace ProjectAutoschool.Entities.Forms
         private readonly IInstructorRepository _instructorRepository;
         private int? _studyGroupId;
 
+        [Browsable(false)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int Id
         {
@@ -27,7 +28,6 @@ namespace ProjectAutoschool.Entities.Forms
                     comboBoxCategory.SelectedItem = group.Category;
                     dateTimePickerStartDate.Value = group.StartDate;
 
-                    // Выбираем инструктора по его ID
                     if (group.InstructorId > 0)
                         comboBoxInstructor.SelectedValue = group.InstructorId;
 
@@ -50,13 +50,11 @@ namespace ProjectAutoschool.Entities.Forms
             _instructorRepository = instructorRepository ??
                 throw new ArgumentNullException(nameof(instructorRepository));
 
-            // Заполняем ComboBox категории
             comboBoxCategory.DataSource = Enum.GetValues(typeof(CategoryType));
 
-            // Заполняем ComboBox инструкторов
-            comboBoxInstructor.DataSource = _instructorRepository.ReadInstructors();
-            comboBoxInstructor.DisplayMember = "FullName";  // или "LastName" если нет FullName
-            comboBoxInstructor.ValueMember = "Id";
+            comboBoxInstructor.DisplayMember = "FullName"; // Какое свойство показывать
+            comboBoxInstructor.ValueMember = "Id";         // Какое свойство использовать как значение
+            comboBoxInstructor.DataSource = _instructorRepository.ReadInstructors().ToList();
         }
 
         private void ButtonSave_Click(object sender, EventArgs e)

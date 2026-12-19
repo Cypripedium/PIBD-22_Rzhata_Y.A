@@ -41,6 +41,7 @@ namespace ProjectAutoschool.Entities.Forms
                 return;
             }
 
+            // ✅ Показываем остаток долга, а не полную стоимость
             labelTotalCostValue.Text = selectedItem.Debt.ToString("N2") + " руб.";
 
             // ✅ Ограничиваем сумму остатком долга
@@ -64,6 +65,7 @@ namespace ProjectAutoschool.Entities.Forms
                     throw new Exception("Сумма оплаты должна быть больше нуля");
                 }
 
+                // ✅ Проверка: сумма не превышает остаток долга
                 if (amount > selectedItem.Debt)
                 {
                     throw new Exception($"Сумма оплаты ({amount:N2} руб.) превышает " +
@@ -73,9 +75,11 @@ namespace ProjectAutoschool.Entities.Forms
                 var studentId = selectedItem.Id;
                 var paymentDate = dateTimePickerPaymentDate.Value;
 
+                // Создаём оплату
                 _paymentRepository.CreatePayment(
                     Payment.CreateOperation(0, studentId, paymentDate, amount));
 
+                // ✅ Уменьшаем долг курсанта
                 var newDebt = selectedItem.Debt - amount;
                 _studentRepository.UpdateStudentDebt(studentId, newDebt);
 

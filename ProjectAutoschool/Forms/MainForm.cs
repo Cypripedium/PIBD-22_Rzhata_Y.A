@@ -15,8 +15,7 @@ namespace ProjectAutoschool
             _container = container ?? throw new ArgumentNullException(nameof(container));
         }
 
-        // ===== СПРАВОЧНИКИ =====
-
+        // Справочники -> Курсанты
         private void курсантыToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -30,6 +29,7 @@ namespace ProjectAutoschool
             }
         }
 
+        // Справочники -> Группы
         private void группыToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -43,6 +43,7 @@ namespace ProjectAutoschool
             }
         }
 
+        // Справочники -> Инструкторы
         private void инструкторыToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -56,8 +57,7 @@ namespace ProjectAutoschool
             }
         }
 
-        // ===== ОПЕРАЦИИ =====
-
+        // Операции -> Оплаты
         private void оплатыToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -71,6 +71,7 @@ namespace ProjectAutoschool
             }
         }
 
+        // Операции -> Внутренние экзамены
         private void внутренниеЭкзаменыToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -83,6 +84,8 @@ namespace ProjectAutoschool
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        // Операции -> Ведомости ГИБДД
         private void ведомостиГИБДДToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -95,6 +98,5 @@ namespace ProjectAutoschool
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
     }
 }

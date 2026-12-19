@@ -52,7 +52,7 @@
             dataGridViewData.RowHeadersVisible = false;
             dataGridViewData.RowHeadersWidth = 51;
             dataGridViewData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewData.Size = new Size(723, 450);
+            dataGridViewData.Size = new Size(691, 450);
             dataGridViewData.TabIndex = 0;
             // 
             // panelButtons
@@ -60,16 +60,16 @@
             panelButtons.Controls.Add(buttonDel);
             panelButtons.Controls.Add(buttonAdd);
             panelButtons.Dock = DockStyle.Right;
-            panelButtons.Location = new Point(723, 0);
+            panelButtons.Location = new Point(691, 0);
             panelButtons.Name = "panelButtons";
-            panelButtons.Size = new Size(141, 450);
+            panelButtons.Size = new Size(126, 450);
             panelButtons.TabIndex = 1;
             // 
             // buttonDel
             // 
             buttonDel.Location = new Point(12, 110);
             buttonDel.Name = "buttonDel";
-            buttonDel.Size = new Size(117, 76);
+            buttonDel.Size = new Size(102, 76);
             buttonDel.TabIndex = 1;
             buttonDel.Text = "Удалить";
             buttonDel.UseVisualStyleBackColor = true;
@@ -79,7 +79,7 @@
             // 
             buttonAdd.Location = new Point(12, 20);
             buttonAdd.Name = "buttonAdd";
-            buttonAdd.Size = new Size(117, 76);
+            buttonAdd.Size = new Size(102, 76);
             buttonAdd.TabIndex = 0;
             buttonAdd.Text = "Добавить";
             buttonAdd.UseVisualStyleBackColor = true;
@@ -89,7 +89,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(864, 450);
+            ClientSize = new Size(817, 450);
             Controls.Add(dataGridViewData);
             Controls.Add(panelButtons);
             Name = "FormPayments";

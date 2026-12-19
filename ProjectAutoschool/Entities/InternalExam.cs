@@ -5,9 +5,10 @@ namespace ProjectAutoschool.Entities
 {
     public class InternalExam
     {
-        [DisplayName("Номер экзамена")]
+        
         public int Id { get; init; }
-        [DisplayName("Номер курсанта")]
+
+        
         public int StudentId { get; private set; }
 
         [DisplayName("Тип экзамена")]
